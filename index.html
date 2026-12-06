@@ -851,6 +851,22 @@
     .btn-outline { border: 1px solid var(--line); color: var(--ink); background: #fff; }
     .btn-outline:hover { border-color: var(--red); color: var(--red); }
 
+    .lang-toggle {
+      flex-shrink: 0;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .lang-toggle:hover { border-color: var(--red); color: var(--red); }
+
     /* FORMULARIO */
     .lead-section { background: #f7f8fa; }
     .lead-wrap {
@@ -930,6 +946,7 @@
       <a href="#proceso">Proceso</a>
       <a href="#contacto">Contacto</a>
     </nav>
+    <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch to English">🌐 EN</button>
   </div>
 </header>
 
@@ -1227,6 +1244,38 @@
 </a>
 
 <script>
+  // Idioma español / inglés
+  window.SITE_LANG = 'es';
+  function T(es, en) { return window.SITE_LANG === 'en' ? en : es; }
+  (function(){
+    const DICT = {"Soluciones": "Solutions", "Comparativa": "Comparison", "Servicios": "Services", "Proceso": "Process", "Contacto": "Contact", "Optimización de costos de procesamiento": "Processing cost optimization", "Haz que cada transacción trabaje mejor para tu negocio.": "Make every transaction work harder for your business.", "Como agente autorizado de <strong>IMS Puerto Rico</strong>, ayudamos a comercios a optimizar sus costos de procesamiento con una estructura Interchange Plus transparente y soluciones modernas de cobro.": "As an authorized agent of <strong>IMS Puerto Rico</strong>, we help merchants optimize their processing costs with a transparent Interchange Plus structure and modern payment solutions.", "Evaluación por WhatsApp →": "WhatsApp evaluation →", "Enviar email": "Send email", "Solicita tu análisis gratis": "Request your free analysis", "Reducción potencial": "Potential reduction", "según la estructura y volumen actual del comercio": "depending on the merchant’s current structure and volume", "Modelo": "Model", "Atención": "Service", "Español e inglés": "Spanish and English", "Soporte": "Support", "Local en Puerto Rico": "Local in Puerto Rico", "La propuesta": "The proposal", "Transparencia, control y ahorro.": "Transparency, control and savings.", "El objetivo es identificar oportunidades reales de reducción de costos sin sacrificar las herramientas que tu negocio necesita para cobrar y operar.": "The goal is to find real cost-reduction opportunities without giving up the tools your business needs to get paid and operate.", "Markup fijo y claro de IMS más el Interchange variable según el tipo de tarjeta utilizada.": "A fixed, clear IMS markup plus the variable Interchange based on the type of card used.", "Sin márgenes ocultos": "No hidden margins", "Una estructura diseñada para que entiendas qué estás pagando y por qué.": "A structure designed so you understand what you are paying and why.", "Reducción potencial 30%–50%": "Potential reduction 30%–50%", "En muchos casos se identifican oportunidades de ahorro significativas, siempre sujetas a la estructura y volumen actual del comercio.": "In many cases, significant savings opportunities are identified, always subject to the merchant’s current structure and volume.", "La reducción indicada es potencial y está sujeta a la validación de los estados de cuenta reales del comercio.": "The stated reduction is potential and subject to validation of the merchant’s actual statements.", "Comparativa real": "Real comparison", "Un ejemplo de optimización.": "An optimization example.", "Caso ilustrativo basado en las cifras incluidas en la propuesta de Isla Merchant Solutions.": "Illustrative case based on figures included in an Isla Merchant Solutions proposal.", "Situación actual": "Current situation", "tasa efectiva": "effective rate", "$6,300 / mes": "$6,300 / month", "$75,600 / año": "$75,600 / year", "Optimización IMS": "IMS optimization", "$4,483 / mes": "$4,483 / month", "$53,796 / año": "$53,796 / year", "−29% · $1,817 de ahorro mensual · $21,804 de ahorro anual": "−29% · $1,817 monthly savings · $21,804 annual savings", "Equipos Clover": "Clover equipment", "Garantía y propiedad con una estructura clara.": "Warranty and ownership with a clear structure.", "Proporcionamos terminales Clover de última generación con una estructura de garantía y propiedad diseñada para dar flexibilidad al comercio.": "We provide latest-generation Clover terminals with a warranty and ownership structure designed to give merchants flexibility.", "Cobertura completa de equipos durante los primeros 4 años de operación.": "Full equipment coverage during the first 4 years of operation.", "Garantía ilimitada durante 48 meses, según la propuesta.": "Unlimited warranty for 48 months, per the proposal.", "Después de 48 meses, los terminales pasan a ser propiedad total del cliente.": "After 48 months, the terminals become fully owned by the client.", "Sin obligación futura con IMS por la propiedad del equipo una vez culminan los 48 meses.": "No future obligation to IMS for equipment ownership once the 48 months end.", "Equipos más solicitados": "Most requested equipment", "Clover para cada tipo de comercio.": "Clover for every type of business.", "Terminales flexibles para inventario, cobro en mostrador o en cualquier punto de tu local.": "Flexible terminals for inventory, counter checkout or anywhere in your store.", "Alto volumen": "High volume", "Ideal para comercios con alto tráfico. Incluye monitor de 14\" para el cajero, pantalla táctil de 8\" para el cliente, lector contactless, lector de tarjetas (swipe y chip), impresora de recibos y cajón de dinero. Diseñado para velocidad, seguridad y una mejor experiencia de cobro en mostrador.": "Ideal for high-traffic businesses. Includes a 14\" cashier display, an 8\" customer touchscreen, contactless reader, card reader (swipe and chip), receipt printer and cash drawer. Built for speed, security and a better checkout experience.", "Consultar por WhatsApp": "Ask on WhatsApp", "Portátil · Flexible": "Portable · Flexible", "Cobra en el mostrador, en la mesa o en cualquier punto del local. Terminal portátil todo-en-uno, ideal para comercios que necesitan movilidad y cobro en el punto de servicio.": "Take payments at the counter, at the table or anywhere in your store. An all-in-one portable terminal, ideal for businesses that need mobility and point-of-service payments.", "Compacto · Escalable": "Compact · Scalable", "Sistema integrado y compacto para operar con eficiencia. Escala con tu negocio: inventario, cobros y control en un solo equipo, sin complicar el mostrador.": "A compact, integrated system to run efficiently. It grows with your business: inventory, payments and control in a single device, without cluttering the counter.", "Servicios incluidos": "Included services", "Más que procesamiento de tarjetas.": "More than card processing.", "Herramientas y acompañamiento para modernizar la operación de cobro.": "Tools and support to modernize your payment operation.", "Dashboard en tiempo real": "Real-time dashboard", "Monitoreo de transacciones y reportes diarios": "Transaction monitoring and daily reports", "Facturación e invoices en línea": "Online billing and invoices", "Aceptación de pagos": "Payment acceptance", "Soporte para ATH Móvil": "ATH Móvil support", "Reportes personalizados para auditoría e impuestos": "Custom reports for audits and taxes", "Implementación sin interrupciones": "Seamless implementation", "Migración rápida": "Fast migration", "Capacitación de personal": "Staff training", "Soporte técnico local en Puerto Rico": "Local technical support in Puerto Rico", "Visitas presenciales para capacitación y diagnóstico": "On-site visits for training and diagnostics", "Atención en español e inglés": "Service in Spanish and English", "Confianza local": "Local trust", "Comerciantes que <span style=\"color:var(--red)\">confían en nosotros</span>": "Merchants who <span style=\"color:var(--red)\">trust us</span>", "Algunos de los comercios en Puerto Rico que han confiado en nuestras soluciones de procesamiento.": "Some of the businesses in Puerto Rico that have trusted our processing solutions.", "Comercio que confía en nuestras soluciones.": "A business that trusts our solutions.", "Y muchos más": "And many more", "Su satisfacción nos ha permitido crecer principalmente por recomendación de nuestros propios comerciantes.": "Their satisfaction has allowed us to grow mainly through referrals from our own merchants.", "Proceso de validación": "Validation process", "Simple, confidencial y directo.": "Simple, confidential and direct.", "El primer paso es conocer cómo está funcionando actualmente tu procesamiento.": "The first step is understanding how your processing works today.", "Evaluación confidencial": "Confidential evaluation", "Revisión de tu merchant statement.": "Review of your merchant statement.", "Análisis detallado": "Detailed analysis", "Identificación de oportunidades.": "Identifying opportunities.", "Propuesta personalizada": "Custom proposal", "Presentación de la alternativa.": "Presenting the alternative.", "Piloto sin riesgo": "Risk-free pilot", "Validación de la solución.": "Validating the solution.", "Implementación rápida": "Fast implementation", "Migración y capacitación.": "Migration and training.", "Análisis gratis": "Free analysis", "Solicita tu análisis sin compromiso.": "Request your no-obligation analysis.", "Déjanos tus datos y te contactamos para revisar tu procesamiento actual. Con una sola localidad podemos estimar el ahorro de todo tu negocio.": "Leave us your details and we’ll contact you to review your current processing. With just one location we can estimate the savings for your entire business.", "Sin costo y sin compromiso": "No cost, no obligation", "Información 100% confidencial": "100% confidential information", "Atención local en Puerto Rico": "Local service in Puerto Rico", "Nombre": "Name", "Negocio": "Business", "Teléfono": "Phone", "¿Cuántas localidades tiene?": "How many locations do you have?", "10 o más": "10 or more", "Mensaje (opcional)": "Message (optional)", "Quiero mi análisis gratis": "I want my free analysis", "Enviar merchant statement por WhatsApp": "Send merchant statement via WhatsApp", "📎 Subir merchant statement por email": "📎 Upload merchant statement by email", "🔒 Su información es confidencial y solo se usa para preparar su análisis.": "🔒 Your information is confidential and only used to prepare your analysis.", "Comienza aquí": "Start here", "¿Quieres saber cuánto podrías ahorrar?": "Want to know how much you could save?", "Envíanos tu merchant statement para realizar una evaluación confidencial y preparar una propuesta personalizada. Trabajo como agente autorizado de <strong>IMS Puerto Rico</strong>.": "Send us your merchant statement for a confidential evaluation and a custom proposal. I work as an authorized agent of <strong>IMS Puerto Rico</strong>.", "Hablar por WhatsApp": "Chat on WhatsApp", "Llamar ahora": "Call now", "Agente autorizado": "Authorized agent", "Teléfono / WhatsApp Business": "Phone / WhatsApp Business", "Oficina IMS Puerto Rico": "IMS Puerto Rico office", "Empresa": "Company", "<strong style=\"color:#ddd\">ISLA MERCHANT SOLUTIONS</strong><br>Agente autorizado de IMS Puerto Rico · Optimización de costos de procesamiento": "<strong style=\"color:#ddd\">ISLA MERCHANT SOLUTIONS</strong><br>Authorized agent of IMS Puerto Rico · Processing cost optimization", "IMS Puerto Rico es una Organización Independiente de Ventas (ISO) registrada de Citizens Bank, N.A., Providence, RI. El nombre y el logo de Clover son propiedad de Clover Network, LLC.": "IMS Puerto Rico is a registered Independent Sales Organization (ISO) of Citizens Bank, N.A., Providence, RI. The Clover name and logo are owned by Clover Network, LLC."};
+    const items = [];
+    document.body.querySelectorAll('*').forEach(el => {
+      if (el.querySelector('img, svg') || el.closest('script,style')) return;
+      const h = el.innerHTML.trim();
+      if (Object.prototype.hasOwnProperty.call(DICT, h)) items.push({ el: el, es: el.innerHTML, en: DICT[h] });
+    });
+    const titles = { es: document.title, en: 'Isla Merchant Solutions | Cost Optimization' };
+    const btn = document.getElementById('langToggle');
+    function apply(lang) {
+      window.SITE_LANG = lang;
+      items.forEach(it => { it.el.innerHTML = lang === 'en' ? it.en : it.es; });
+      document.documentElement.lang = lang;
+      document.title = titles[lang];
+      btn.textContent = lang === 'en' ? '🌐 ES' : '🌐 EN';
+      btn.setAttribute('aria-label', lang === 'en' ? 'Cambiar a español' : 'Switch to English');
+      try { localStorage.setItem('ims_lang', lang); } catch (e) {}
+    }
+    btn.addEventListener('click', () => {
+      const next = window.SITE_LANG === 'en' ? 'es' : 'en';
+      apply(next);
+      if (typeof gtag === 'function') gtag('event', 'language_switch', { language: next });
+    });
+    let saved = null;
+    try { saved = localStorage.getItem('ims_lang'); } catch (e) {}
+    if (saved === 'en') apply('en');
+  })();
+
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -1247,12 +1296,12 @@
       e.preventDefault();
       status.className = 'lead-status full';
       if (form.action.indexOf('TU_CODIGO') !== -1) {
-        status.textContent = 'El formulario aún no está configurado. Por favor escríbanos por WhatsApp al 787-546-0205.';
+        status.textContent = T('El formulario aún no está configurado. Por favor escríbanos por WhatsApp al 787-546-0205.','The form is not set up yet. Please message us on WhatsApp at 787-546-0205.');
         status.classList.add('err');
         return;
       }
       const btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true; btn.textContent = 'Enviando...';
+      btn.disabled = true; btn.textContent = T('Enviando...','Sending...');
       try {
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
         if (res.ok) {
@@ -1262,16 +1311,16 @@
           const body = 'Hola David,\n\nAdjunto el merchant statement' + (negocio ? ' de ' + negocio : '') + ' para el análisis.\n\n' + (nombre ? nombre : '');
           document.getElementById('leadMail').href = 'mailto:david@imspuertorico.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
           form.reset();
-          status.textContent = '¡Gracias! Recibimos su solicitud. Para adelantar su análisis, envíenos su merchant statement más reciente (adjúntelo en el email o WhatsApp):';
+          status.textContent = T('¡Gracias! Recibimos su solicitud. Para adelantar su análisis, envíenos su merchant statement más reciente (adjúntelo en el email o WhatsApp):','Thank you! We received your request. To speed up your analysis, send us your most recent merchant statement (attach it by email or WhatsApp):');
           status.classList.add('ok');
           document.getElementById('leadNext').classList.add('show');
           if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'analisis_gratis' });
         } else { throw new Error(); }
       } catch (err) {
-        status.textContent = 'No se pudo enviar. Intente de nuevo o escríbanos por WhatsApp al 787-546-0205.';
+        status.textContent = T('No se pudo enviar. Intente de nuevo o escríbanos por WhatsApp al 787-546-0205.','It could not be sent. Please try again or message us on WhatsApp at 787-546-0205.');
         status.classList.add('err');
       }
-      btn.disabled = false; btn.textContent = 'Quiero mi análisis gratis';
+      btn.disabled = false; btn.textContent = T('Quiero mi análisis gratis','I want my free analysis');
     });
   })();
 </script>
